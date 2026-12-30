@@ -1,11 +1,11 @@
+![Nepali dates, built right. Bikram Sambat engine and React date pickers for TypeScript.](.github/thumbnail.png)
+
 # Nepali Date
 
 [![CI](https://github.com/alienxstudioofficial/axcore-nepali-date/actions/workflows/ci.yml/badge.svg)](https://github.com/alienxstudioofficial/axcore-nepali-date/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Bikram Sambat (BS) and Gregorian (AD) dates for TypeScript: a small date engine with no dependencies, and accessible React date pickers built on it.
-
-![The playground, showing a Nepali calendar with matching AD days](.github/preview.png)
 
 ## Packages
 
@@ -49,6 +49,8 @@ export function BirthDate() {
   return <NepaliDatePicker value={date} onChange={setDate} locale="ne" />;
 }
 ```
+
+![The playground, showing a Nepali calendar with matching AD days](.github/preview.png)
 
 ## Features
 

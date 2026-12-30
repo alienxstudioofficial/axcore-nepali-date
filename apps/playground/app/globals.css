@@ -1,0 +1,643 @@
+/* The page follows the Theme control: light-dark() resolves against this color-scheme. */
+:root {
+  color-scheme: light;
+  --page: light-dark(#f3f1eb, #0e1411);
+  --panel: light-dark(#fffdf8, #151d19);
+  --stage: light-dark(#f2f2ed, #0f1613);
+  --field: light-dark(#ffffff, #17201b);
+  --ink: light-dark(#18231d, #eef4f0);
+  --muted: light-dark(#5b6760, #9fada4);
+  --line: light-dark(#dcdad2, #2c3832);
+  --accent: light-dark(#a63729, #ff8a80);
+  --code-bg: light-dark(#1b2921, #0a0f0c);
+  --code-ink: #e6eee8;
+  --display: Georgia, "Noto Serif Devanagari", serif;
+  --mono: ui-monospace, "SF Mono", Menlo, monospace;
+  background: var(--page);
+  color: var(--ink);
+  font-family: Inter, ui-sans-serif, system-ui, "Noto Sans Devanagari", sans-serif;
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+:root:has([data-preview-theme="dark"]) {
+  color-scheme: dark;
+}
+:root:has([data-preview-theme="auto"]) {
+  color-scheme: light dark;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+h1,
+h2,
+h3,
+p,
+pre {
+  margin: 0;
+}
+a {
+  color: inherit;
+}
+code,
+pre {
+  font-family: var(--mono);
+}
+:is(a, .copy, .primary-button, .plain-button, select):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Page frame */
+.masthead {
+  position: sticky;
+  z-index: 10;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 0.7rem max(1rem, calc((100% - 1180px) / 2));
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--page) 88%, transparent);
+  backdrop-filter: blur(12px);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+}
+.brand span {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border-radius: 50%;
+  background: #b42318;
+  color: #ffffff;
+}
+.masthead nav {
+  display: flex;
+  gap: 1.2rem;
+  margin-inline: auto;
+  overflow-x: auto;
+  scrollbar-width: none;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.masthead nav a {
+  padding-block: 0.35rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.masthead nav a:hover {
+  color: var(--ink);
+}
+.preferences {
+  display: flex;
+  gap: 0.4rem;
+}
+.preferences select {
+  height: 2.2rem;
+  padding: 0 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--field);
+  color: inherit;
+  font: inherit;
+  font-size: 0.875rem;
+}
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(2rem, 6vw, 5rem);
+  max-width: 1180px;
+  margin: auto;
+  padding: clamp(2.5rem, 7vw, 5rem) 1rem;
+}
+.hero h1 {
+  font-family: var(--display);
+  font-size: clamp(2.6rem, 6.4vw, 5rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.hero h1 em {
+  color: var(--accent);
+  font-weight: 400;
+}
+.lede {
+  max-width: 34rem;
+  margin-block: 1.4rem 1.6rem;
+  color: var(--muted);
+  font-size: 1.08rem;
+  line-height: 1.6;
+}
+.install {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 34rem;
+  margin-bottom: 1rem;
+  padding: 0.5rem 0.5rem 0.5rem 0.9rem;
+  border-radius: 10px;
+  background: var(--code-bg);
+  color: var(--code-ink);
+}
+.install code {
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+.hero-calendar {
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--panel);
+  box-shadow: 0 24px 60px rgb(20 30 25 / 12%);
+}
+.hero-calendar .axnd-root {
+  --axnd-bg: var(--panel);
+  width: 21rem;
+}
+.hero-reading {
+  display: grid;
+  gap: 0.2rem;
+  max-width: 21rem;
+  margin-top: 0.75rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line);
+}
+.hero-reading strong {
+  font-family: var(--display);
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+.hero-reading span {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.panel {
+  width: min(1180px, calc(100% - 2rem));
+  margin: 0 auto 1.25rem;
+  padding: clamp(1.1rem, 3vw, 2.25rem);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--panel);
+}
+.section-title {
+  display: grid;
+  gap: 0.5rem;
+  margin-bottom: 1.6rem;
+}
+.section-title h2 {
+  font: 500 clamp(1.7rem, 4vw, 2.5rem) / 1.1 var(--display);
+  letter-spacing: -0.03em;
+}
+.section-title p {
+  max-width: 42rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  max-width: 1180px;
+  margin: auto;
+  padding: 1.5rem 1rem 3rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* Shared controls */
+.primary-button,
+.plain-button {
+  display: inline-block;
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--ink);
+  border-radius: 9px;
+  background: var(--ink);
+  color: var(--panel);
+  font: inherit;
+  font-size: 0.92rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+.plain-button {
+  justify-self: start;
+  border-color: var(--line);
+  background: var(--field);
+  color: var(--ink);
+}
+.plain-button:hover {
+  border-color: var(--muted);
+}
+.copy {
+  flex: none;
+  min-width: 4.2rem;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid #ffffff2e;
+  border-radius: 7px;
+  background: #ffffff14;
+  color: var(--code-ink);
+  font: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+.copy:hover {
+  background: #ffffff26;
+}
+.stack {
+  display: grid;
+  align-content: start;
+  gap: 0.9rem;
+}
+output {
+  display: grid;
+  gap: 0.15rem;
+}
+output small {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.inline-error {
+  margin-top: 1rem;
+  color: var(--accent);
+}
+
+/* Examples */
+.example-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.example-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.example-card:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+.example-card > header {
+  padding: 1rem 1.1rem;
+}
+.example-card h3,
+.mini-panel h3 {
+  font: 500 1.25rem / 1.25 var(--display);
+}
+.example-card header p {
+  margin-top: 0.3rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+.example-stage {
+  flex: 1;
+  min-height: 7.5rem;
+  padding: 1.1rem;
+  border-block: 1px solid var(--line);
+  background: var(--stage);
+}
+.code {
+  display: flex;
+  align-items: flex-start;
+  border-radius: 0 0 13px 13px;
+  background: var(--code-bg);
+  color: var(--code-ink);
+}
+.code pre {
+  flex: 1;
+  min-width: 0;
+  padding: 1rem 0 1rem 1.1rem;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  font-size: 0.78rem;
+  line-height: 1.6;
+}
+.code .copy {
+  margin: 0.6rem;
+}
+.calendar-surface {
+  display: flex;
+  justify-content: center;
+}
+.state-grid,
+.hook-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+.state-grid > div,
+.hook-grid > div {
+  display: grid;
+  align-content: start;
+  gap: 0.55rem;
+  min-width: 0;
+  padding: 1rem;
+  border-radius: 12px;
+  background: var(--stage);
+}
+.state-grid small {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.hook-grid small {
+  color: var(--accent);
+  font: 600 0.82rem var(--mono);
+}
+.hook-grid button,
+.custom-calendar-header button {
+  justify-self: start;
+  padding: 0.4rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--field);
+  color: inherit;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.custom-calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+/* Headless example: every rule here is what a consumer would write. */
+.ticket {
+  position: relative;
+  width: min(100%, 18rem);
+  font-family: var(--mono);
+}
+.ticket button {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.ticket button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+.ticket .ticket-trigger {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: 2px dashed var(--ink);
+}
+.ticket-popover {
+  position: absolute;
+  z-index: 5;
+  top: calc(100% + 0.4rem);
+  left: 0;
+  width: max-content;
+  padding: 0.9rem;
+  border: 2px solid var(--ink);
+  outline: none;
+  background: var(--panel);
+}
+.ticket-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+.ticket-popover th {
+  padding: 0.3rem 0.35rem;
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+.ticket .ticket-day {
+  width: 100%;
+  padding: 0.45rem 0;
+}
+.ticket .ticket-day:hover,
+.ticket .ticket-selected {
+  background: var(--ink);
+  color: var(--panel);
+}
+.ticket-today {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.ticket .ticket-today-button {
+  width: 100%;
+  margin-top: 0.5rem;
+  padding: 0.5rem;
+  border-top: 2px dashed var(--ink);
+}
+
+/* Forms and theming */
+.form-demo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem;
+}
+.form-demo form,
+.form-demo output {
+  align-content: start;
+  padding: 1.25rem;
+  border-radius: 14px;
+  background: var(--stage);
+}
+.form-demo form {
+  display: grid;
+  gap: 1.1rem;
+}
+.field {
+  display: grid;
+  gap: 0.4rem;
+}
+.field label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.form-actions {
+  display: flex;
+  gap: 0.6rem;
+}
+.form-demo output pre {
+  margin-top: 0.6rem;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+.theming-demo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem clamp(2rem, 8vw, 7rem);
+}
+.theming-demo fieldset {
+  display: grid;
+  gap: 0.5rem;
+  min-width: 9rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.theming-demo legend {
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.theming-demo fieldset label {
+  display: flex;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+.theming-demo input {
+  accent-color: var(--accent);
+}
+
+/* Core engine */
+.conversion-grid {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: end;
+  gap: 1rem;
+}
+.conversion-grid label,
+.mini-panel label {
+  display: grid;
+  gap: 0.45rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+.conversion-grid input,
+.mini-panel input {
+  width: 100%;
+  min-width: 0;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--field);
+  color: var(--ink);
+  font: 1rem var(--mono);
+}
+:is(.conversion-grid, .mini-panel) input:focus-visible {
+  border-color: var(--accent);
+  outline: 2px solid var(--accent);
+}
+.swap {
+  padding-bottom: 0.7rem;
+  color: var(--accent);
+  font-size: 1.3rem;
+}
+.facts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+.facts div {
+  display: grid;
+  align-content: start;
+  gap: 0.3rem;
+}
+.facts small {
+  color: var(--muted);
+}
+.core-lab {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+  width: min(1180px, calc(100% - 2rem));
+  margin: 0 auto 1.25rem;
+}
+.mini-panel {
+  width: auto;
+  margin: 0;
+  padding: 1.25rem;
+}
+.mini-panel h3 {
+  margin-bottom: 0.4rem;
+}
+.mini-panel code {
+  display: block;
+  margin-top: 0.9rem;
+  overflow-wrap: anywhere;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+.mini-panel output {
+  margin-top: 0.2rem;
+  overflow-wrap: anywhere;
+  font: 600 0.95rem / 1.4 var(--mono);
+}
+.mini-panel small {
+  display: block;
+  margin-top: 1rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 960px) {
+  .masthead {
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+  }
+  .masthead nav {
+    order: 3;
+    width: 100%;
+    margin: 0;
+  }
+  .preferences {
+    margin-left: auto;
+  }
+  :root {
+    scroll-padding-top: 7rem;
+  }
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hero-calendar {
+    justify-self: start;
+    max-width: 100%;
+  }
+  .core-lab,
+  .state-grid,
+  .hook-grid,
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 680px) {
+  .core-lab,
+  .state-grid,
+  .hook-grid,
+  .example-grid,
+  .form-demo,
+  .conversion-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .swap {
+    display: none;
+  }
+  .hero-calendar {
+    width: 100%;
+    padding: 1rem;
+  }
+  .hero-calendar .axnd-root {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+}

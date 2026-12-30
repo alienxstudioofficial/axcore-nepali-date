@@ -1,0 +1,44 @@
+{
+  "name": "axcore-nepali-date",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The @axcore Nepali date ecosystem: a verified BS/AD engine and accessible React components.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev --parallel",
+    "typecheck": "turbo run typecheck && tsc -p scripts",
+    "lint": "oxlint .",
+    "test": "turbo run test",
+    "format": "oxfmt .",
+    "format:check": "oxfmt --check .",
+    "size": "node scripts/check-size.ts",
+    "pack:check": "node scripts/check-packages.ts",
+    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build && pnpm size && pnpm pack:check"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^2.29.7",
+    "@playwright/test": "^1.56.1",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.0",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/node": "^24.10.1",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "esbuild": "0.27.7",
+    "jsdom": "^27.2.0",
+    "oxfmt": "0.79.0",
+    "oxlint": "1.94.0",
+    "react": "^19.2.1",
+    "react-dom": "^19.2.1",
+    "tsup": "^8.5.1",
+    "turbo": "^2.6.2",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.14"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "packageManager": "pnpm@12.26.0"
+}

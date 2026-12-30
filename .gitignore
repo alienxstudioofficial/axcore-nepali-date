@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build output and caches
+dist/
+.next/
+out/
+.turbo/
+*.tsbuildinfo
+
+# Packed tarballs (pnpm pack / npm pack)
+*.tgz
+
+# Tests and coverage
+coverage/
+playwright-report/
+blob-report/
+test-results/
+playwright/.cache/
+docs
+
+# Logs
+*.log
+pnpm-debug.log*
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# OS files
+.DS_Store
+._*
+Thumbs.db
+desktop.ini

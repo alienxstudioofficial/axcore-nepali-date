@@ -63,14 +63,14 @@ export function BirthDate() {
 
 ## Calendar accuracy
 
-| Years                           | Source                                                                                          |
-| ------------------------------- | ----------------------------------------------------------------------------------------------- |
-| BS 1975–2083 (to 13 April 2027) | Published years. Matches the `nepali-datetime` and `django-bikram-sambat` tables in every month |
-| BS 2084–2090 (to 13 April 2034) | **Projected.** The official calendar for these years is not out yet, so a date can be a day off |
+| Years                           | Source                                                                                                            |
+| ------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| BS 1975–2083 (to 13 April 2027) | Published years. Matches the `nepali-datetime` and `django-bikram-sambat` tables, except Baishakh and Jestha 2062 |
+| BS 2084–2090 (to 13 April 2034) | **Projected.** The official calendar for these years is not out yet, so a date can be a day off                   |
 
 Nepal's calendar is published one year at a time, and existing tables disagree about future years. The exported `LAST_OFFICIAL_BS_YEAR` marks where projections begin. Take care with contracts, loans and other exact future dates beyond it.
 
-One published year is still being confirmed: sources disagree on whether Baishakh 2062 had 30 or 31 days, which affects 14 May to 14 June 2005.
+One published year differs between sources: Baishakh 2062 has 30 days here, as in [Hamro Patro](https://www.hamropatro.com/calendar/2062/1) and most libraries. The two tables above give it 31, which shifts 14 May to 14 June 2005 by a day.
 
 Found a wrong date? Please [open an issue](https://github.com/alienxstudioofficial/axcore-nepali-date/issues) with the BS date, the AD date and a photo or link of the printed patro.
 

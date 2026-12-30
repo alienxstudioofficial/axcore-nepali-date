@@ -4,7 +4,7 @@
 
 ### Minor Changes
 
-- 1322d41: Calendar data: corrected month lengths in BS 2026, 2027, 2035 and 2039, which shifted 124 days by one.
+- 1322d41: Calendar data: corrected month lengths in BS 2026, 2027, 2035, 2039 and 2062, which shifted 156 days by one.
 
   The calendar now runs through BS 2090. Years after `LAST_OFFICIAL_BS_YEAR` (2083) are projections.
 

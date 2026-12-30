@@ -1,6 +1,6 @@
 {
   "name": "@axcore/nepali-date",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Timezone-safe Bikram Sambat and Gregorian date engine.",
   "keywords": [
     "ad-to-bs",
